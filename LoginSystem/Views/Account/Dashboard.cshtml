@@ -1,0 +1,78 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+
+            body {
+                height: 100vh;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .dashboard {
+                width: 600px;
+                background: white;
+                padding: 50px;
+                border-radius: 20px;
+                text-align: center;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+
+            h1 {
+                color: #333;
+                margin-bottom: 20px;
+            }
+
+            p {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+
+            .email {
+                color: #666;
+            }
+
+            a {
+                display: inline-block;
+                margin-top: 25px;
+                padding: 12px 25px;
+                background: #667eea;
+                color: white;
+                text-decoration: none;
+                border-radius: 10px;
+                font-size: 18px;
+            }
+
+                a:hover {
+                    background: #5563d1;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>Welcome @ViewBag.UserName</h1>
+        <p class="email">@ViewBag.UserEmail</p>
+        <p>Login successful.</p>
+
+        <a href="/Account/Profile">My Profile</a>
+
+        <a href="/Account/Logout">Logout</a>
+    </div>
+
+</body>
+</html>

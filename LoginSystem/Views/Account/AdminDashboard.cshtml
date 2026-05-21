@@ -1,0 +1,106 @@
+﻿@model List<LoginSystem.Models.User>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f6fb;
+                margin: 0;
+                padding: 30px;
+            }
+
+            h1 {
+                text-align: center;
+                color: #333;
+                margin-bottom: 30px;
+            }
+
+            .container {
+                width: 90%;
+                margin: auto;
+                background: white;
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            th {
+                background: #667eea;
+                color: white;
+                padding: 15px;
+            }
+
+            td {
+                padding: 12px;
+                text-align: center;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .delete-btn {
+                background: red;
+                color: white;
+                padding: 8px 15px;
+                text-decoration: none;
+                border-radius: 8px;
+            }
+
+            .logout-btn {
+                display: inline-block;
+                margin-top: 25px;
+                background: #667eea;
+                color: white;
+                padding: 12px 20px;
+                text-decoration: none;
+                border-radius: 10px;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Name</td>
+                    <td>@user.Email</td>
+                    <td>@user.Role</td>
+                    <td>
+                        @if (user.Role != "Admin")
+                        {
+                            <a class="delete-btn" href="/Account/DeleteUser/@user.Id">Delete</a>
+                        }
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+        <a class="logout-btn" href="/Account/Logout">Logout</a>
+    </div>
+
+</body>
+</html>

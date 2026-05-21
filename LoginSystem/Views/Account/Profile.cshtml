@@ -1,0 +1,115 @@
+﻿@model LoginSystem.Models.User
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+
+            body {
+                height: 100vh;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .profile-card {
+                width: 500px;
+                background: white;
+                padding: 40px;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+
+            h2 {
+                text-align: center;
+                margin-bottom: 25px;
+                color: #333;
+            }
+
+            input {
+                width: 100%;
+                padding: 14px;
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+                font-size: 16px;
+            }
+
+            .role-box {
+                background: #f1f1f1;
+                padding: 12px;
+                border-radius: 10px;
+                margin-bottom: 20px;
+                text-align: center;
+                font-weight: bold;
+            }
+
+            .message {
+                color: green;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+
+            button {
+                width: 100%;
+                padding: 14px;
+                background: #667eea;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+
+            a {
+                display: block;
+                text-align: center;
+                margin-top: 15px;
+                text-decoration: none;
+                color: #667eea;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+
+        <h2>User Profile</h2>
+
+        <p class="message">@ViewBag.Message</p>
+
+        <form asp-action="Profile" method="post">
+
+            <input asp-for="Name" placeholder="Full Name" />
+
+            <input asp-for="Email" placeholder="Email Address" />
+
+            <div class="role-box">
+                Role: @Model.Role
+            </div>
+
+            <button type="submit">Update Profile</button>
+            
+
+        </form>
+
+        <a href="/Account/ChangePassword">Change Password</a>
+
+        <a href="/Account/Dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

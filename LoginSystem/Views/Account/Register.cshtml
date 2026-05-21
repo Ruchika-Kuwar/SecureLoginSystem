@@ -1,0 +1,151 @@
+﻿@model LoginSystem.Models.User
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+
+            body {
+                height: 100vh;
+                background: linear-gradient(135deg, #ff758c, #ff7eb3);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .container {
+                width: 1000px;
+                height: 600px;
+                background: white;
+                border-radius: 20px;
+                overflow: hidden;
+                display: flex;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+
+            .image-section {
+                width: 50%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+                .image-section img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+
+            .form-section {
+                width: 50%;
+                padding: 60px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            h2 {
+                margin-bottom: 25px;
+                text-align: center;
+                color: #333;
+            }
+
+            input {
+                width: 100%;
+                padding: 14px;
+                margin-bottom: 10px;
+                border-radius: 10px;
+                border: 1px solid #ccc;
+                font-size: 16px;
+            }
+
+                input:focus {
+                    outline: none;
+                    border-color: #ff758c;
+                    box-shadow: 0 0 8px rgba(255,117,140,0.3);
+                }
+
+            .validation {
+                color: red;
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .message {
+                color: red;
+                text-align: center;
+                margin-bottom: 15px;
+                font-weight: bold;
+            }
+
+            button {
+                width: 100%;
+                padding: 14px;
+                background: #ff758c;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                font-size: 18px;
+            }
+
+                button:hover {
+                    background: #e85d75;
+                }
+
+            a {
+                display: block;
+                margin-top: 20px;
+                text-align: center;
+                text-decoration: none;
+                color: #ff758c;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="image-section">
+            <img src="/images/register.jpg" alt="Register">
+        </div>
+
+        <div class="form-section">
+            <h2>Create Account</h2>
+
+            <p class="message">@ViewBag.Message</p>
+
+            <form asp-action="Register" method="post">
+
+                <input asp-for="Name" placeholder="Full Name" />
+                <span asp-validation-for="Name" class="validation"></span>
+
+                <input asp-for="Email" placeholder="Email Address" />
+                <span asp-validation-for="Email" class="validation"></span>
+
+                <input asp-for="Password" type="password" placeholder="Password" />
+                <span asp-validation-for="Password" class="validation"></span>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <a href="/Account/Login">Already have an account? Login</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
